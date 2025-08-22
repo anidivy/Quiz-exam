@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Exercise 5: Quiz (Basic)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background: #f4f4f4;
+    }
+    h1 {
+      color: #333;
+    }
+    .question {
+      background: #fff;
+      padding: 15px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    .options {
+      margin-top: 8px;
+    }
+    .msg {
+      margin-top: 10px;
+      font-weight: bold;
+      display: none;
+    }
+    .correct {
+      color: green;
+    }
+    .wrong {
+      color: red;
+    }
+    #score {
+      font-weight: bold;
+    }
+    button {
+      margin-top: 15px;
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>Exercise 5: Quiz (MCQ with Feedback)</h1>
+  <p>Pick an answer. It will instantly tell you if it’s correct or not.</p>
+  <p>Score: <span id="score">0</span>/<span id="total">0</span></p>
+
+  <div id="quiz">
+    <!-- Question 1 -->
+    <div class="question" data-qid="1">
+      <p>1) Which HTML tag is used to create a hyperlink?</p>
+      <div class="options">
+        <label><input type="radio" name="q1"> &lt;link&gt;</label><br>
+        <label><input type="radio" name="q1" data-correct="true"> &lt;a&gt;</label><br>
+        <label><input type="radio" name="q1"> &lt;href&gt;</label><br>
+        <label><input type="radio" name="q1"> &lt;url&gt;</label>
+      </div>
+      <div class="msg"></div>
+    </div>
+
+    <!-- Question 2 -->
+    <div class="question" data-qid="2">
+      <p>2) Which CSS property controls the text size?</p>
+      <div class="options">
+        <label><input type="radio" name="q2"> font-style</label><br>
+        <label><input type="radio" name="q2"> text-size</label><br>
+        <label><input type="radio" name="q2" data-correct="true"> font-size</label><br>
+        <label><input type="radio" name="q2"> text-transform</label>
+      </div>
+      <div class="msg"></div>
+    </div>
+
+    <!-- Question 3 -->
+    <div class="question" data-qid="3">
+      <p>3) Which JavaScript method shows a message dialog?</p>
+      <div class="options">
+        <label><input type="radio" name="q3"> console.log()</label><br>
+        <label><input type="radio" name="q3" data-correct="true"> alert()</label><br>
+        <label><input type="radio" name="q3"> prompt()</label><br>
+        <label><input type="radio" name="q3"> notify()</label>
+      </div>
+      <div class="msg"></div>
+    </div>
+  </div>
+
+  <button id="resetBtn">Reset Quiz</button>
+
+  <script>
+    const questions = document.querySelectorAll('.question');
+    const scoreEl = document.getElementById('score');
+    const totalEl = document.getElementById('total');
+    const resetBtn = document.getElementById('resetBtn');
+
+    totalEl.textContent = questions.length;
+
+    questions.forEach(q => {
+      const msg = q.querySelector('.msg');
+      const radios = q.querySelectorAll('input[type="radio"]');
+
+      radios.forEach(r => {
+        r.addEventListener('change', () => {
+          const isCorrect = r.hasAttribute('data-correct');
+          msg.style.display = "block";
+          msg.textContent = isCorrect ? "Correct!" : "Wrong! Try again.";
+          msg.className = "msg " + (isCorrect ? "correct" : "wrong");
+
+          const correctCount = document.querySelectorAll('.msg.correct').length;
+          scoreEl.textContent = correctCount;
+        });
+      });
+    });
+
+    resetBtn.addEventListener('click', () => {
+      document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+      document.querySelectorAll('.msg').forEach(m => {
+        m.textContent = "";
+        m.style.display = "none";
+      });
+      scoreEl.textContent = "0";
+    });
+  </script>
+</body>
+</html>
